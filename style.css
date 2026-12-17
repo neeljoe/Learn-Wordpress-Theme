@@ -1,0 +1,21 @@
+/*
+Theme Name: Learn WordPress Theme
+Description: A study site child theme of Ipsum for learning block theme development.
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Template: ipsum
+Text Domain: learn-wordpress-theme
+Tags: full-site-editing, block-patterns, translation-ready, wide-blocks
+*/
+
+/*
+ * Child theme stylesheet. Loaded after Ipsum's styles by functions.php.
+ * Ipsum's design tokens (colors, spacing, font sizes) live in theme.json and
+ * style.css; use the presets rather than literal values. Add rules here only
+ * when theme.json and Global Styles cannot express the design, and comment
+ * each rule with why it exists.
+ */
