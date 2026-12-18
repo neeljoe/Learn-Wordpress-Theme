@@ -76,6 +76,10 @@
 				}
 			]
 		},
+		"layout": {
+			"contentSize": "1100px",
+			"wideSize": "1350px"
+		},
 		"typography": {
 			"fontFamilies": [
 				{

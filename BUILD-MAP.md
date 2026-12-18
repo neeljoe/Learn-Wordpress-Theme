@@ -139,7 +139,7 @@ Conventions to keep following (from parent `DESIGN.md` / `AGENTS.md`):
 
 1. **`theme.json` — colors only:** override the six Ipsum slugs + add brand slugs (mapping below). **Done.**
 2. **`theme.json` — typography:** bundle three OFL font families in `assets/fonts/`, add `primary` / `display` / `wittgenstein` font presets, root body + heading styles. Type sizes stay Ipsum's (closest to theankler's), no `fontSizes` overrides. **Done.**
-3. **`theme.json` — spacing/layout:** adjust to theankler's scale if needed (theankler uses content 1100px / wide 1350px vs Ipsum's 640px / 1280px).
+3. **`theme.json` — spacing/layout:** set `contentSize` 1100px / `wideSize` 1350px (theankler's container); spacing presets and root padding stay Ipsum's. **Done.**
 4. **`readme.txt` cleanup** (Requires PHP 7.4, description, credits) + **`AGENTS.md` build-approach update**.
 5. **Header/footer parts + patterns**, then the **front-page template** and its section patterns, then archive/single/search templates.
 6. **Extras (Phase 6):** post formats, podcast cards, subscribe/login page looks, paywall-look stub.
@@ -193,6 +193,7 @@ Conventions to keep following (from parent `DESIGN.md` / `AGENTS.md`):
    **Leftovers to sort out later (not reachable via child `theme.json`):**
    - Parent `style.css` / `style.min.css`: `.wp-block-table thead th { font-family: var(--wp--preset--font-family--manrope); }` → override in child `style.css` later.
    - Parent pattern markup: 28 inline `"fontFamily":"manrope"` attributes (mostly `events-list.php`, plus `footer-subscribe`, sidebar/overlay/single patterns) → handle when we replace/override those patterns with child versions.
+6. **Layout widths:** `settings.layout` = `contentSize` `1100px`, `wideSize` `1350px` (theankler's container). Spacing presets (`20`–`80`), root padding (spacing `40` left/right) and font sizes stay as Ipsum's. Inherited Ipsum single/page templates now render body text too wide; our own single/page templates must constrain post content to a ~640px reading column inside the 1100px container.
 
 ### Open
 
@@ -209,5 +210,6 @@ Conventions to keep following (from parent `DESIGN.md` / `AGENTS.md`):
 - `theme.json` — step 1 colors done: six Ipsum slugs re-pointed to theankler values + brand slugs added (`orange`, `red`, `purple`, `eggplant`, `yellow`, `aqua`, `olive`, `lilac`).
 - `assets/fonts/` — three families bundled (`instrument-sans`, `fraunces`, `wittgenstein`), each normal + italic variable woff2. Verified valid WOFF2 headers, internal normal/italic names and shipped via `@font-face`.
 - `theme.json` — step 2 typography done: font presets `primary` (Instrument Sans), `display` (Fraunces), `wittgenstein` (Wittgenstein); body = Wittgenstein 400, medium, line-height 1.45, letter-spacing -0.25px; heading = Fraunces 800, line-height 1.25; h6 = Instrument Sans 600, letter-spacing 0.5px. Ipsum font sizes kept unchanged. Verified live on `http://the-ankler.local/`.
-- `theme.json` — meta voice override done: `styles.blocks` (29 blocks) re-point Manrope → `primary`; Ipsum's seven font families re-appended to `fontFamilies` (WP replaces the list instead of slug-merging). Verified live: only remaining Manrope rules are the parent stylesheet table-header rule and the `.has-manrope-font-family` class used by 28 parent pattern markup spots (both deferred). **Next up: spacing/layout (step 3).**
+- `theme.json` — meta voice override done: `styles.blocks` (29 blocks) re-point Manrope → `primary`; Ipsum's seven font families re-appended to `fontFamilies` (WP replaces the list instead of slug-merging). Verified live: only remaining Manrope rules are the parent stylesheet table-header rule and the `.has-manrope-font-family` class used by 28 parent pattern markup spots (both deferred).
+- `theme.json` — step 3 layout done: `settings.layout` set to `contentSize` `1100px` / `wideSize` `1350px`. Spacing presets (`20`–`80`), root padding (spacing `40`) and font sizes stay Ipsum's (child declares no `settings.spacing`). Verified live: `--wp--style--global--content-size: 1100px;`, `--wp--style--global--wide-size: 1350px;`, spacing presets and root padding still emitted. Known consequence: inherited single/page templates render body text too wide until our own single/page templates add a ~640px reading column. **Next up: header/footer parts + patterns, then the front-page template.**
 - `readme.txt` — still template defaults (`Requires PHP: 5.7`, empty version). Pending.

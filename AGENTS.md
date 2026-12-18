@@ -14,6 +14,7 @@ Read DESIGN.md before styling or building pages, patterns or templates. Read [Wr
 The child theme's own plan and reference notes live here:
 
 - [BUILD-MAP.md](BUILD-MAP.md) - what theankler.com is built from, its homepage skeleton and design tokens, how they map onto this child theme, the step-by-step roadmap, and the status log. Read it before starting work in a new session.
+- [NEXT-SESSION.md](NEXT-SESSION.md) - session handoff: what is done and verified, deferred leftovers, the immediate next step (spacing/layout) and open questions.
 
 ## How Ipsum works (quick orientation)
 
